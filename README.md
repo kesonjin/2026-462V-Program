@@ -32,13 +32,17 @@ During a drive, the left and right sides each run their own PID, and a heading P
 
 ## Why so many PIDs?
 
-This codebase was built upon the idea of prioritizing understandability, quick development, and simple troubleshooting rather than perfect autonomous accuracy.
-
-The obvious improvement is interpolating between the PIDs. Our table is already a simple form of gain scheduling, but there are few VEX examples of the interpolated version, so we decided not to put time into it.
+One set of PID constants never worked for us. PIDs tuned for long moves would overshoot short ones, and kPs tuned for short moves would oscillate on long ones. We took the most basic fix: tuning a separate set for each distance. This codebase was built upon the idea of prioritizing understandability, quick development, and simple troubleshooting rather than perfect autonomous accuracy. It let us make competitive autos and we kept it.
 
 We decided not to use odometry. Odom was heavy, and with a PID tuned for every distance plus the IMU holding heading, plain relative moves were pretty accurate for our autons. Like every localization algorithm we considered, odom would also take a while to implement without a template.
 
 8823A used a similar setup during Change Up (2020-21), picking PID constants from a lookup table based on target distance. You can read about it [here](https://shreyaterala.github.io/portfolio/project/pid/).
+
+## Gain scheduling
+
+The obvious improvement is to interpolate between the PIDs. Our table is already a simple form of gain scheduling, but there are few VEX examples of the interpolated version. Instead of picking one PID, you would blend the constants of the two closest tuned distances, so a 40 inch drive would get something between the 34 and 52 inch PIDs.
+
+The catch is that each PID was tuned as a set, so blending them can give a combination that was never tested. Doing it right would mean tuning every PID by the same rules, so the constants change predictably from one distance to the next. Developing those rules requires testing and analysis of how each the terms affect each other
 
 ## Tuning
 

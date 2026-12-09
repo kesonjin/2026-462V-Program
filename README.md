@@ -1,6 +1,6 @@
 # 462V Program
 
-No-template competition code for VEX V5RC team 462V HWR Vengeance, 2025-26 season (Push Back).
+Custom no-template competition code for VEX V5RC team 462V HWR Vengeance, 2025-26 season (Push Back).
 
 ## Results
 
@@ -28,15 +28,15 @@ Every move and turn runs on PID, but instead of one set of constants there's a t
 
 When a move starts, it picks the first PID in the table whose threshold is bigger than the distance. A 12 inch drive uses the one tuned at 17, and a 40 inch drive uses the one tuned at 34. The tables are in `include/global.hpp`.
 
-During a drive, the left and right sides each run their own PID off their own encoder, and a heading PID on the IMU keeps the robot straight. The integral only builds while the error is inside a set range, so it doesn't wind up on long moves. Moves also have a slew at the start, a settle time at the end, and interrupts that run a function partway through, like starting the intake 5 inches into a drive.
+During a drive, the left and right sides each run their own PID, and a heading PID on the IMU keeps the robot straight. The integral only builds while the error is inside a set range, so it doesn't wind up on long moves. Moves also have a slew at the start, a settle time at the end, and interrupts that run a function partway through, like starting the intake 5 inches into a drive.
 
-## Why so many PIDs
+## Why so many PIDs?
 
-This codebase was built upon the idea of prioritizing ease of use, development, and troubleshooting rather than perfect autonomous accuracy.
+This codebase was built upon the idea of prioritizing understandability, quick development, and simple troubleshooting rather than perfect autonomous accuracy.
 
 The obvious improvement is interpolating between the PIDs. Our table is already a simple form of gain scheduling, but there are few VEX examples of the interpolated version, so we decided not to put time into it.
 
-We decided not to use odometry. Odom was heavy, and with a PID tuned for every distance plus the IMU holding heading, plain relative moves were decently accurate for our autons.
+We decided not to use odometry. Odom was heavy, and with a PID tuned for every distance plus the IMU holding heading, plain relative moves were pretty accurate for our autons. Like every localization algorithm we considered, odom would also take a while to implement without a template.
 
 8823A used a similar setup during Change Up (2020-21), picking PID constants from a lookup table based on target distance. You can read about it [here](https://shreyaterala.github.io/portfolio/project/pid/).
 
